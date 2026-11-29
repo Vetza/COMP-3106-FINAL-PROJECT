@@ -1,10 +1,13 @@
 # Combines the five relationship modules into one list of 25 numbers for a group of 4 words.
 
+from src.models.cache import add_caching
 from src.relationships.category import compute_category_features
 from src.relationships.meaning import compute_meaning_features
 from src.relationships.phrases import compute_phrase_features
 from src.relationships.sound import compute_sound_features
 from src.relationships.spelling import compute_spelling_features
+
+add_caching()
 
 # Features grouped by type, so one type can be turned off for ablation testing
 FEATURE_GROUPS = {
