@@ -7,6 +7,8 @@ import numpy as np
 from nltk.corpus import wordnet as wn
 from src.relationships.text_utils import normalize_clue
 
+from functools import lru_cache
+
 # A synset (synonym set) is one meaning of a word, together with the other words that share that meaning 
 # Ex. wn.synsets("mouse") returns:
 #     mouse.n.01: The small rodent
@@ -54,7 +56,7 @@ def compute_category_features(words: list[str] | tuple[str, ...]) -> dict[str, f
     for i, j in pairs:
         if synset_lists[i] and synset_lists[j]:
             valid_pairs += 1
-            pair_sims.append(_best_pair_similarity(synset_lists[i], synset_lists[j]))
+            pair_sims.append(_word_pair_similarity(words[i], words[j]))
             if hypernym_sets[i] & hypernym_sets[j]:
                 shared_hypernym_hits += 1
 
@@ -78,3 +80,11 @@ def compute_category_features(words: list[str] | tuple[str, ...]) -> dict[str, f
         "wn_shared_hypernym_ratio": float(shared_ratio),
         "wn_missing_count": float(missing_count),
     }
+
+@lru_cache(maxsize=None)
+def _get_synsets_cached(clue: str):
+    return tuple(_get_synsets(clue))
+
+@lru_cache(maxsize=None)
+def _word_pair_similarity(word_a: str, word_b: str) -> float:
+    return _best_pair_similarity(_get_synsets_cached(word_a), _get_synsets_cached(word_b))
