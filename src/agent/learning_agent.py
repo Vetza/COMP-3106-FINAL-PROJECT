@@ -17,6 +17,14 @@ class LearningAgent:
     def choose_guess(self, board):
         remaining = set(board)
         guessed = [g for g, _ in self.history]
+        last_one_away = None
+        if self.history and self.history[-1][1] == "One Away!":
+            last_one_away = self.history[-1][0]
+        for score, group in self.ranked:
+            if last_one_away is not None and len(group & last_one_away) != 3:
+                continue
+            if group <= remaining and group not in guessed and self.is_consistent(group):
+                return group
         for score, group in self.ranked:
             if group <= remaining and group not in guessed and self.is_consistent(group):
                 return group
