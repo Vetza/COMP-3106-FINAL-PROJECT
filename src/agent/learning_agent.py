@@ -18,9 +18,18 @@ class LearningAgent:
         remaining = set(board)
         guessed = [g for g, _ in self.history]
         for score, group in self.ranked:
-            if group <= remaining and group not in guessed:
+            if group <= remaining and group not in guessed and self.is_consistent(group):
                 return group
         return None
+
+    def is_consistent(self, group):
+        for guess, result in self.history:
+            overlap = len(group & guess)
+            if result == "Incorrect" and overlap >= 3:
+                return False
+            if result == "One Away!" and overlap == 4:
+                return False
+        return True
 
     def solve(self, game, verbose=False):
         self.history = []
