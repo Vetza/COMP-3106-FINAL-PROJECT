@@ -25,15 +25,15 @@ BOOSTED = [{"max_depth": depth, "n_trees": trees, "learning_rate": 0.05}
 
 
 # Features for all 1,820 groups of each puzzle, saved because they take minutes to compute
-def load_boards(puzzles):
-    if not os.path.exists(BOARDS_PATH):
+def load_boards(puzzles, path=BOARDS_PATH):
+    if not os.path.exists(path):
         load_nltk_data()
         embeddings = load_embeddings()
         boards = [[get_features(words, embeddings) for words in combinations(p["words"], 4)]
                   for p in puzzles]
         os.makedirs(MODEL_DIR, exist_ok=True)
-        np.save(BOARDS_PATH, np.array(boards))
-    return np.load(BOARDS_PATH)
+        np.save(path, np.array(boards))
+    return np.load(path)
 
 
 # For each puzzle: which groups are true, and how many words each shares with a true group

@@ -10,14 +10,15 @@ from src.models.features import get_features
 from src.models.load_tools import load_embeddings, load_nltk_data
 
 
-# name is "boosted" (best in tuning) or "logistic"
-def load_scorer(name="boosted"):
+# name is "boosted_calibrated" (best on tune), "logistic_calibrated", "boosted" or "logistic"
+def load_scorer(name="boosted_calibrated"):
     try:
         model = load_model(name)
     except FileNotFoundError:
         raise SystemExit("No trained model found. Run these first:\n"
                          "  py -m src.models.training_data\n"
-                         "  py -m src.models.Scoringmodels")
+                         "  py -m src.models.Scoringmodels\n"
+                         "  py -m src.models.evaluate_tune")
     load_nltk_data()
     return model, load_embeddings()
 
