@@ -1,6 +1,6 @@
 # Scores every possible group on a board, for the grouping search.
 #
-#   model, embeddings = load_scorer()               # slow, so only do this once
+#   model, embeddings = load_scorer()                        # slow, so only do this once
 #   scores = score_board(words, model, embeddings)
 #   scores[frozenset(["SNOW", "HAIL", "RAIN", "SLEET"])]   # probability the group is correct
 
@@ -10,8 +10,8 @@ from src.models.features import get_features
 from src.models.load_tools import load_embeddings, load_nltk_data
 
 
-# name is "logistic" or "boosted"
-def load_scorer(name="logistic"):
+# name is "boosted" (best in tuning) or "logistic"
+def load_scorer(name="boosted"):
     try:
         model = load_model(name)
     except FileNotFoundError:

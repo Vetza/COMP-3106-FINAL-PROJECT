@@ -11,8 +11,8 @@ from src.models.load_tools import load_embeddings, load_nltk_data
 
 EXAMPLES_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "results", "train_examples.npz")
 
-N_RANDOM = 12  # random negatives per puzzle
-N_HARD = 12    # hard negatives per puzzle
+N_RANDOM = 18  # random negatives per puzzle (chosen in tune_models.py)
+N_HARD = 6     # hard negatives per puzzle
 SEED = 0
 
 
