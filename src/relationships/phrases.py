@@ -6,6 +6,8 @@ from nltk.corpus import wordnet as wn
 from src.relationships.connectors import COMMON_CONNECTORS
 from src.relationships.text_utils import normalize_clue
 
+from functools import lru_cache
+
 # Checks to see if a word combined with an anchor word from connectors.py forms a word that exsists or not
 def phrase_exists(candidate: str, model=None) -> bool:
     joined = candidate.replace(" ", "")
@@ -15,7 +17,7 @@ def phrase_exists(candidate: str, model=None) -> bool:
         if joined in model or underscored in model or candidate in model:
             return True
 
-    return bool(wn.synsets(underscored) or wn.synsets(joined))
+    return _in_wordnet(underscored, joined)
 
 # Checks a group of 4 words to see how many have matching connector words, either at the beginning or end of the word
 def compute_phrase_features(
@@ -50,3 +52,7 @@ def compute_phrase_features(
         "phrase_best_before_coverage": float(best_suffix_coverage) / n,
         "phrase_connector_count": float(matching_connectors),
     }
+
+@lru_cache(maxsize=None)
+def _in_wordnet(underscored: str, joined: str) -> bool:
+    return bool(wn.synsets(underscored) or wn.synsets(joined))
