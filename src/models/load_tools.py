@@ -1,5 +1,14 @@
-# Loads the word tools used by the scoring model: GloVe, WordNet and CMU.
-# The first run downloads them to the user folder, outside the project.
+"""Loads the word tools that the scoring model needs.
+
+How it works:
+    - load_nltk_data: downloads WordNet (word categories) and the CMU Pronouncing
+      Dictionary (word sounds) if they are missing.
+    - load_embeddings: loads GloVe word vectors (glove-wiki-gigaword-100), which give each
+      word a list of 100 numbers so that words with similar meanings have similar numbers.
+
+The first run downloads everything to the user folder (about 130 MB), not into the project.
+Loading GloVe takes about a minute, so only load it once per run.
+"""
 
 import gensim.downloader
 import nltk

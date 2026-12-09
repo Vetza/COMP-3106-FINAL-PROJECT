@@ -1,5 +1,20 @@
-# Tries different model settings using cross-validation on the train puzzles only.
-# Run from the project folder: py -m src.models.tune_models
+"""Chooses the model settings, using only the train puzzles.
+
+How it works:
+    1. load_boards computes the features of all 1,820 groups on every train board and saves
+       them to results/train_boards.npy, since this takes a long time.
+    2. For each combination of model settings and number of random/hard examples, it uses
+       5-fold cross-validation: train on 4/5 of the puzzles, test on the other 1/5,
+       and repeat 5 times. Each puzzle stays in one fold.
+    3. Each setting is scored by AUC (the chance that a correct group scores higher than a
+       wrong one), along with how often the top-scored group is correct.
+    4. choose picks the simplest setting that is close to the best (within one standard error).
+
+All results are saved to results/tuning.csv.
+
+Run from the project folder (this took several hours):
+    py -m src.models.tune_models
+"""
 
 import csv
 import os

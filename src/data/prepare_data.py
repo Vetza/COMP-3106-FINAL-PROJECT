@@ -1,13 +1,24 @@
-"""Turn the raw CSV into puzzles, sort them by date, and split them.
+"""Turns the raw CSV into puzzles, sorts them by date, and splits them.
 
-Split (by date): oldest 60% = train, next 20% = tune, newest 20% = test.
-Output: data/processed/train.json, tune.json, test.json
+How it works:
+    1. load_rows: reads the CSV, where each row is one word.
+    2. build_puzzles: groups the rows by game ID into one puzzle each. The 16 words are kept
+       in their original board order, and the words are sorted into their 4 answer groups.
+    3. is_valid: drops any puzzle that does not have 4 groups of 4 and 16 unique words.
+    4. split_by_date: sorts the puzzles by date and splits them:
+           oldest 60% = train, next 20% = tune, newest 20% = test.
+       Splitting by date means the test puzzles are newer than anything the model learns from.
+    5. Saves the splits to src/data/processed/train.json, tune.json and test.json.
+
+Each puzzle looks like:
+    {"id": 1, "date": "2023-06-12", "words": [16 words],
+     "groups": [{"name": "WET WEATHER", "level": 0, "members": [4 words]}, ...]}
 
 Run from the project folder:
-    py src/prepare_data.py
+    py src/data/prepare_data.py
 
 Use the splits in other code:
-    from src.prepare_data import load_split
+    from src.data.prepare_data import load_split
     train = load_split("train")
 """
 

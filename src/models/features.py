@@ -1,4 +1,20 @@
-# Combines the five relationship modules into one list of 25 numbers for a group of 4 words.
+"""Turns a group of 4 words into a list of 25 numbers (features).
+
+How it works:
+    get_features runs the five relationship modules on the 4 words:
+        meaning   (4 features): how close the words are in meaning, using GloVe
+        category  (4 features): whether they share a category, using WordNet
+        phrases   (4 features): whether they form common phrases with the same word
+        spelling  (7 features): shared starts, endings, letters and anagrams
+        sound     (6 features): rhymes, homophones and similar sounds
+    and returns the 25 numbers in the same order every time (FEATURE_NAMES).
+
+    The words are sorted first, because some similarity checks give different results
+    when two words are swapped.
+
+    FEATURE_GROUPS lists the features by type, so one type can be turned off for
+    ablation testing.
+"""
 
 from src.models.cache import add_caching
 from src.relationships.category import compute_category_features

@@ -1,5 +1,18 @@
-# Speeds up the relationship modules by remembering lookups that repeat on a board.
-# The modules themselves are not edited and their results stay the same.
+"""Makes feature extraction much faster by remembering repeated lookups.
+
+Why it is needed:
+    A board has 1,820 possible groups of 4, and each word appears in 455 of them.
+    Without caching, the same WordNet and phrase lookups are repeated many times,
+    and scoring one board takes about 110 seconds.
+
+How it works:
+    add_caching wraps four slow functions in the relationship modules with lru_cache,
+    so each answer is computed once and then reused. This brings a board down to about
+    2 seconds. The relationship files themselves are not edited, and the results are
+    exactly the same.
+
+    features.py calls add_caching automatically, so nothing else needs to be done.
+"""
 
 from functools import lru_cache
 from src.relationships import category, phrases

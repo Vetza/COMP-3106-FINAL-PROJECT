@@ -1,6 +1,23 @@
-# Evaluates the trained models on the tune puzzles and calibrates their probabilities.
-# The older half of tune fits the calibration (Platt scaling), the newer half is used for results.
-# Run from the project folder: py -m src.models.evaluate_tune
+"""Tests the trained models on the tune puzzles and calibrates their probabilities.
+
+How it works:
+    1. Computes the features of all 1,820 groups on every tune board.
+    2. Splits the tune puzzles by date:
+           older half: used to calibrate the probabilities
+           newer half: used to report the results
+    3. Calibration (Platt scaling): the models are trained on examples where 14% of groups
+       are correct, but on a real board only 4 of 1,820 are. Calibration rescales the
+       probabilities to match reality without changing which groups rank highest.
+       The calibrated models are saved as logistic_calibrated and boosted_calibrated.
+    4. Compares meaning only, logistic regression and boosted trees on the newer half:
+       AUC, how often the top group is correct or one away, and whether a correct group
+       is in the top 10.
+
+Results are saved to results/tune_results.csv.
+
+Run from the project folder (about 8 minutes the first time):
+    py -m src.models.evaluate_tune
+"""
 
 import csv
 import os

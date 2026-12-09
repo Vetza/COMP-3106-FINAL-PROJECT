@@ -1,5 +1,19 @@
-# Builds the labelled examples used to train the scoring model.
-# Run from the project folder: py -m src.models.training_data
+"""Builds the examples that the scoring model learns from.
+
+How it works:
+    For each puzzle in the train set, make_examples picks:
+        4 true groups      (label 1): the correct answers
+        18 random groups   (label 0): at most 2 words from any one correct group
+        6 hard groups      (label 0): exactly 3 words from a correct group ("one away")
+    Hard groups teach the model to reject red herrings. Each puzzle uses a fixed random
+    seed, so the same examples are picked every time.
+
+    build_dataset turns all the examples into features (X), labels (y), puzzle ids and
+    types. main saves them to results/train_examples.npz, and load_examples reads them back.
+
+Run from the project folder (about 4 minutes):
+    py -m src.models.training_data
+"""
 
 import os
 import random

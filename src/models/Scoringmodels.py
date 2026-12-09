@@ -1,6 +1,18 @@
-# WEEK 2 SCORING MODEL (ADNAN)
-# Trains two models that output the probability that 4 words are a correct group.
-# Run from the project folder: py -m src.models.Scoringmodels
+"""Trains the two scoring models and saves them.
+
+Both models take the 25 features of a group and output the probability that it is correct:
+    - make_logistic: logistic regression with L2 regularization. The features are scaled
+      first so they are on the same range.
+    - make_boosted: gradient-boosted trees, which can learn combinations of features.
+      This model did better and is the one used by default.
+
+The default settings were chosen in tune_models.py.
+main trains both models on the examples from training_data.py and saves them in results/.
+load_model loads a saved model by name.
+
+Run from the project folder (about 10 seconds):
+    py -m src.models.Scoringmodels
+"""
 
 import os
 import joblib
